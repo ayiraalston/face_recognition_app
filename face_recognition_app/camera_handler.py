@@ -64,12 +64,12 @@ class CameraHandler:
             np.ndarray: BGR image (H x W x 3), or None if failed
         """
         # Check if camera is initialized and running
-        if self.capture is None or not self._________:
+        if self.capture is None or not self.capture.isOpened():
             return None
         
         # TODO: Read frame using capture.read() method
         # This returns (success_flag, frame_array)
-        ret, frame = self._______._______()
+        ret, frame = self.capture.read()
         
         # Return frame if successful, otherwise None
         if ret:
@@ -84,14 +84,14 @@ class CameraHandler:
             tuple: (width, height) in pixels
         """
         # Return default if not initialized
-        if self._______ is None:
+        if self.capture is None:
             return (640, 480)
         
         # TODO: Query camera properties using cv2.CAP_PROP_FRAME_WIDTH
-        width = int(self._______.get(cv2._______))
+        width = int(self.capture.get(cv2.CAP_PROP_FRAME_WIDTH))
         
         # TODO: Query camera properties using cv2.CAP_PROP_FRAME_HEIGHT
-        height = int(self._______.get(cv2._______))
+        height = int(self.capture.get(cv2.CAP_PROP_FRAME_HEIGHT))
         
         return (width, height)
 
